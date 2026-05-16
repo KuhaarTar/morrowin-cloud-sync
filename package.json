@@ -1,0 +1,26 @@
+{
+  "name": "morrowind-cloud-save",
+  "version": "1.0.0",
+  "description": "Cloud save sync for Morrowind via Google Drive",
+  "main": "dist/index.js",
+  "bin": {
+    "morrsync": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "ts-node src/index.ts",
+    "dev": "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "commander": "^12.1.0",
+    "google-auth-library": "^9.11.0",
+    "googleapis": "^140.0.0",
+    "open": "^9.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.41",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}
