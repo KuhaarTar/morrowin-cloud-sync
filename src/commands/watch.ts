@@ -1,18 +1,13 @@
 import chokidar from "chokidar";
 import path from "path";
-import { uploadFile } from "./sync";
-import { config } from "./config";
+import { config } from "../config";
+import { uploadFile } from "../drive/files";
+import { getLayout } from "../layout";
 
 export async function watchSaves(): Promise<void> {
   const { localSavesDir, saveExtensions, watchDebounceMs, recursive } = config;
-
-  // For OpenMW: watch **/<character>/*.omwsave recursively
-  // For vanilla: watch flat /*.ess, /*.bak
-  const pattern = saveExtensions.map((ext) =>
-    recursive
-      ? path.join(localSavesDir, "**", `*${ext}`)
-      : path.join(localSavesDir, `*${ext}`)
-  );
+  const layout = getLayout(config);
+  const pattern = layout.watchPatterns();
 
   console.log(`📂 Watching: ${localSavesDir}`);
   console.log(`🎯 Extensions: ${saveExtensions.join(", ")}`);
@@ -26,15 +21,7 @@ export async function watchSaves(): Promise<void> {
     const timer = setTimeout(async () => {
       pending.delete(filePath);
 
-      // Derive character subfolder name for OpenMW
-      let characterFolder: string | undefined;
-      if (recursive) {
-        const rel = path.relative(localSavesDir, filePath);
-        const parts = rel.split(path.sep);
-        // parts = ["abobus", "Quicksave.omwsave"]
-        if (parts.length >= 2) characterFolder = parts[0];
-      }
-
+      const characterFolder = layout.characterFromWatchPath(filePath);
       const label = characterFolder
         ? `${characterFolder}/${path.basename(filePath)}`
         : path.basename(filePath);

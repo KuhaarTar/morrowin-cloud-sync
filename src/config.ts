@@ -1,7 +1,6 @@
-import { GameConfig } from "./types";
+import { GameConfig, GameMode } from "./types";
 
 // Switch between "openmw" and "morrowind" here
-export type GameMode = "openmw" | "morrowind";
 export const GAME_MODE: GameMode = "openmw";
 
 const localSaveDirs: Record<GameMode, string> = {

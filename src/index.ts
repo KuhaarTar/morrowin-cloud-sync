@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { program } from "commander";
-import { uploadSaves, downloadSaves } from "./sync";
-import { watchSaves } from "./watcher";
+import { uploadSaves } from "./commands/upload";
+import { downloadSaves } from "./commands/download";
+import { watchSaves } from "./commands/watch";
 
 program
   .name("morrsync")
